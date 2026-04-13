@@ -298,6 +298,7 @@ input[type=date]::-webkit-calendar-picker-indicator { filter: invert(1) brightne
     </div>
 
     <div class="day-strip" id="diet-day-strip"></div>
+    <div id="macro-bars" style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:10px;"></div>
     <div id="meal-list"></div>
   </div>
 
@@ -418,89 +419,89 @@ const NON_VEG = ['—','Chicken','Chicken','Fish','Chicken','Mutton+Chicken','�
 const MEAL_PLANS = {
 veg: [
   { id:'em', name:'Early Morning', time:'6:30 AM', icon:'🌅', items:[
-    {n:'Warm water (empty stomach)',q:'1 glass',p:0,c:0},
-    {n:'Soaked almonds',q:'8 almonds',p:2,c:50},
-    {n:'Banana (large)',q:'1 banana (~120g)',p:1,c:100},
+    {n:'Warm water (empty stomach)',q:'1 glass',p:0,c:0,carbs:0,fat:0},
+    {n:'Soaked almonds',q:'8 almonds',p:2,c:50,carbs:2,fat:4},
+    {n:'Banana (large)',q:'1 banana (~120g)',p:1,c:100,carbs:23,fat:0},
   ], alts:['Replace banana with 1 cup soaked oats + honey','Add 5 soaked walnuts for healthy fats'] },
   { id:'bf', name:'Breakfast', time:'8:00 AM', icon:'🍳', items:[
-    {n:'Idli (steamed, large)',q:'6 pieces / ~300g',p:12,c:300},
-    {n:'Sambar (with lentils)',q:'1.5 cups / 300ml',p:12,c:130},
-    {n:'Coconut chutney',q:'3 tbsp',p:1,c:120},
-    {n:'Full-fat curd (plain)',q:'1 cup / 200g',p:7,c:120},
+    {n:'Idli (steamed, large)',q:'6 pieces / ~300g',p:12,c:300,carbs:62,fat:1},
+    {n:'Sambar (with lentils)',q:'1.5 cups / 300ml',p:12,c:130,carbs:18,fat:2},
+    {n:'Coconut chutney',q:'3 tbsp',p:1,c:120,carbs:4,fat:11},
+    {n:'Full-fat curd (plain)',q:'1 cup / 200g',p:7,c:120,carbs:9,fat:5},
   ], alts:['Swap idli → 3 large dosas + chutney','Swap idli → 4 wheat rotis + dal','Try pesarattu (moong dal dosa) for extra protein'] },
   { id:'ms', name:'Mid-Morning Snack', time:'11:00 AM', icon:'🥜', items:[
-    {n:'Roasted groundnuts (peanuts)',q:'60g',p:15,c:345},
-    {n:'Full-fat milk',q:'250ml',p:8,c:150},
-    {n:'Banana',q:'1 medium',p:1,c:90},
+    {n:'Roasted groundnuts (peanuts)',q:'60g',p:15,c:345,carbs:10,fat:29},
+    {n:'Full-fat milk',q:'250ml',p:8,c:150,carbs:12,fat:8},
+    {n:'Banana',q:'1 medium',p:1,c:90,carbs:21,fat:0},
   ], alts:['Swap peanuts → 40g mixed seeds (pumpkin+sunflower)','Replace milk → 1 cup curd + jaggery'] },
   { id:'lu', name:'Lunch', time:'1:00 PM', icon:'🍱', items:[
-    {n:'Cooked rice (sona masuri)',q:'2.5 cups / 375g',p:10,c:470},
-    {n:'Toor dal (thick sambar)',q:'1.5 cups cooked',p:15,c:180},
-    {n:'Rajma / chana masala',q:'1 cup cooked',p:14,c:210},
-    {n:'Mixed veg sabzi (beans/carrot)',q:'1 cup',p:3,c:70},
-    {n:'Ghee on rice',q:'1.5 tsp',p:0,c:65},
-    {n:'Rasam',q:'1 bowl',p:2,c:30},
+    {n:'Cooked rice (sona masuri)',q:'2.5 cups / 375g',p:10,c:470,carbs:104,fat:1},
+    {n:'Toor dal (thick sambar)',q:'1.5 cups cooked',p:15,c:180,carbs:30,fat:1},
+    {n:'Rajma / chana masala',q:'1 cup cooked',p:14,c:210,carbs:36,fat:3},
+    {n:'Mixed veg sabzi (beans/carrot)',q:'1 cup',p:3,c:70,carbs:14,fat:2},
+    {n:'Ghee on rice',q:'1.5 tsp',p:0,c:65,carbs:0,fat:7},
+    {n:'Rasam',q:'1 bowl',p:2,c:30,carbs:5,fat:0},
   ], alts:['Replace rajma → palak paneer (if budget ok)','Add 1 piece pappad (+40 kcal)','Swap chana → soya chunks curry (35g protein/100g)'] },
   { id:'pw', name:'Pre-Workout', time:'4:30 PM', icon:'⚡', items:[
-    {n:'Banana',q:'2 medium',p:2,c:180},
-    {n:'Roasted peanuts or peanut butter',q:'40g peanuts / 2 tbsp PB',p:10,c:230},
-    {n:'Full-fat milk',q:'200ml',p:7,c:120},
+    {n:'Banana',q:'2 medium',p:2,c:180,carbs:46,fat:0},
+    {n:'Roasted peanuts or peanut butter',q:'40g peanuts / 2 tbsp PB',p:10,c:230,carbs:7,fat:19},
+    {n:'Full-fat milk',q:'200ml',p:7,c:120,carbs:10,fat:6},
   ], alts:['Swap to oats + milk + banana smoothie','Sweet potato 150g boiled + peanuts is great pre-workout'] },
   { id:'po', name:'Post-Workout', time:'6:30 PM', icon:'💪', items:[
-    {n:'Curd rice (rice + curd + seasoning)',q:'1.5 cups rice + 1 cup curd',p:15,c:420},
-    {n:'Soya chunks (boiled, seasoned)',q:'50g dry weight',p:26,c:175},
-    {n:'Banana',q:'1',p:1,c:90},
+    {n:'Curd rice (rice + curd + seasoning)',q:'1.5 cups rice + 1 cup curd',p:15,c:420,carbs:72,fat:6},
+    {n:'Soya chunks (boiled, seasoned)',q:'50g dry weight',p:26,c:175,carbs:14,fat:1},
+    {n:'Banana',q:'1',p:1,c:90,carbs:21,fat:0},
   ], alts:['Replace soya chunks → 1 cup moong sprouts','Add 1 cup warm milk post-workout'] },
   { id:'di', name:'Dinner', time:'8:30 PM', icon:'🌙', items:[
-    {n:'Cooked rice',q:'2 cups cooked',p:8,c:380},
-    {n:'Moong dal / chana dal (thick)',q:'1.5 cups cooked',p:18,c:260},
-    {n:'Soya chunk masala or paneer bhurji',q:'50g soya / 80g paneer',p:24,c:200},
-    {n:'Spinach sabzi',q:'1 cup',p:3,c:50},
-    {n:'Ghee',q:'1 tsp',p:0,c:45},
-    {n:'Full-fat milk (bedtime)',q:'250ml',p:8,c:150},
+    {n:'Cooked rice',q:'2 cups cooked',p:8,c:380,carbs:84,fat:1},
+    {n:'Moong dal / chana dal (thick)',q:'1.5 cups cooked',p:18,c:260,carbs:42,fat:2},
+    {n:'Soya chunk masala or paneer bhurji',q:'50g soya / 80g paneer',p:24,c:200,carbs:8,fat:10},
+    {n:'Spinach sabzi',q:'1 cup',p:3,c:50,carbs:8,fat:2},
+    {n:'Ghee',q:'1 tsp',p:0,c:45,carbs:0,fat:5},
+    {n:'Full-fat milk (bedtime)',q:'250ml',p:8,c:150,carbs:12,fat:8},
   ], alts:['Replace rice → 3 ragi mudde for extra minerals','Add 1 tbsp groundnut chutney to dinner for extra fat/protein'] },
 ],
 nonveg: [
   { id:'em', name:'Early Morning', time:'6:30 AM', icon:'🌅', items:[
-    {n:'Warm water',q:'1 glass',p:0,c:0},
-    {n:'Soaked almonds',q:'6 almonds',p:1,c:35},
-    {n:'Banana',q:'1 large',p:1,c:100},
+    {n:'Warm water',q:'1 glass',p:0,c:0,carbs:0,fat:0},
+    {n:'Soaked almonds',q:'6 almonds',p:1,c:35,carbs:1,fat:3},
+    {n:'Banana',q:'1 large',p:1,c:100,carbs:23,fat:0},
   ], alts:['Replace banana with soaked dates (4–5)'] },
   { id:'bf', name:'Breakfast', time:'8:00 AM', icon:'🍳', items:[
-    {n:'Plain dosa (thin)',q:'3 large',p:9,c:270},
-    {n:'Sambar',q:'1 cup / 200ml',p:8,c:90},
-    {n:'Coconut chutney',q:'2 tbsp',p:1,c:80},
-    {n:'Whole eggs (boiled)',q:'3 eggs',p:18,c:230},
+    {n:'Plain dosa (thin)',q:'3 large',p:9,c:270,carbs:54,fat:3},
+    {n:'Sambar',q:'1 cup / 200ml',p:8,c:90,carbs:12,fat:1},
+    {n:'Coconut chutney',q:'2 tbsp',p:1,c:80,carbs:3,fat:7},
+    {n:'Whole eggs (boiled)',q:'3 eggs',p:18,c:230,carbs:1,fat:15},
   ], alts:['Swap dosa → 5 idlis','Swap dosa → upma 1.5 cups','Oats + milk 1 cup + 3 eggs on busy days'] },
   { id:'ms', name:'Mid-Morning Snack', time:'11:00 AM', icon:'🥜', items:[
-    {n:'Full-fat milk',q:'250ml',p:8,c:150},
-    {n:'Roasted groundnuts',q:'50g',p:13,c:290},
-    {n:'Banana or sweet potato (boiled)',q:'1 banana',p:1,c:90},
+    {n:'Full-fat milk',q:'250ml',p:8,c:150,carbs:12,fat:8},
+    {n:'Roasted groundnuts',q:'50g',p:13,c:290,carbs:8,fat:24},
+    {n:'Banana or sweet potato (boiled)',q:'1 banana',p:1,c:90,carbs:21,fat:0},
   ], alts:['Replace milk → 1 cup curd','Add 1 boiled egg for +6g protein'] },
   { id:'lu', name:'Lunch', time:'1:00 PM', icon:'🍱', items:[
-    {n:'Cooked rice (sona masuri)',q:'2.5 cups / 375g',p:10,c:470},
-    {n:'Chicken/fish/mutton curry (see rotation)',q:'150g meat',p:33,c:220},
-    {n:'Toor dal',q:'1 cup',p:10,c:120},
-    {n:'Rasam',q:'1 bowl',p:2,c:30},
-    {n:'Vegetable kootu or sabzi',q:'1 cup',p:3,c:70},
-    {n:'Ghee on rice',q:'1 tsp',p:0,c:45},
+    {n:'Cooked rice (sona masuri)',q:'2.5 cups / 375g',p:10,c:470,carbs:104,fat:1},
+    {n:'Chicken/fish/mutton curry (see rotation)',q:'150g meat',p:33,c:220,carbs:4,fat:10},
+    {n:'Toor dal',q:'1 cup',p:10,c:120,carbs:20,fat:1},
+    {n:'Rasam',q:'1 bowl',p:2,c:30,carbs:5,fat:0},
+    {n:'Vegetable kootu or sabzi',q:'1 cup',p:3,c:70,carbs:12,fat:2},
+    {n:'Ghee on rice',q:'1 tsp',p:0,c:45,carbs:0,fat:5},
   ], alts:['Add 1 boiled egg on the side','Increase rice to 3 cups if gaining slowly','Replace kootu with drumstick sambar'] },
   { id:'pw', name:'Pre-Workout', time:'4:30 PM', icon:'⚡', items:[
-    {n:'Banana',q:'2 medium',p:2,c:180},
-    {n:'Boiled eggs',q:'3 eggs',p:18,c:230},
+    {n:'Banana',q:'2 medium',p:2,c:180,carbs:46,fat:0},
+    {n:'Boiled eggs',q:'3 eggs',p:18,c:230,carbs:1,fat:15},
   ], alts:['Swap banana → 1 cup cooked rice + sambar','Sweet potato 150g is also great pre-workout'] },
   { id:'po', name:'Post-Workout', time:'6:30 PM', icon:'💪', items:[
-    {n:'Boiled eggs',q:'3 eggs',p:18,c:230},
-    {n:'Full-fat curd',q:'1 cup / 200g',p:7,c:120},
-    {n:'Banana or sweet potato',q:'1 banana',p:1,c:90},
+    {n:'Boiled eggs',q:'3 eggs',p:18,c:230,carbs:1,fat:15},
+    {n:'Full-fat curd',q:'1 cup / 200g',p:7,c:120,carbs:9,fat:5},
+    {n:'Banana or sweet potato',q:'1 banana',p:1,c:90,carbs:21,fat:0},
   ], alts:['Add curd rice instead of plain curd','Warm milk 250ml works well post-workout too'] },
   { id:'di', name:'Dinner', time:'8:30 PM', icon:'🌙', items:[
-    {n:'Cooked rice',q:'2 cups / 300g',p:8,c:380},
-    {n:'Egg curry or leftover chicken',q:'2 eggs or 100g chicken',p:18,c:200},
-    {n:'Dal (any)',q:'1 cup',p:10,c:120},
-    {n:'Vegetable sabzi',q:'1 cup',p:3,c:60},
-    {n:'Ghee',q:'1 tsp',p:0,c:45},
-    {n:'Full-fat milk',q:'250ml',p:8,c:150},
+    {n:'Cooked rice',q:'2 cups / 300g',p:8,c:380,carbs:84,fat:1},
+    {n:'Egg curry or leftover chicken',q:'2 eggs or 100g chicken',p:18,c:200,carbs:4,fat:10},
+    {n:'Dal (any)',q:'1 cup',p:10,c:120,carbs:20,fat:1},
+    {n:'Vegetable sabzi',q:'1 cup',p:3,c:60,carbs:10,fat:2},
+    {n:'Ghee',q:'1 tsp',p:0,c:45,carbs:0,fat:5},
+    {n:'Full-fat milk',q:'250ml',p:8,c:150,carbs:12,fat:8},
   ], alts:['Replace rice → 3 wheat rotis','Add 1 extra egg to curry for +6g protein'] },
 ]
 };
@@ -752,6 +753,12 @@ function renderDietDay() {
   if (!checkedFoods[dayKey]) checkedFoods[dayKey] = {};
   const container = document.getElementById('meal-list');
 
+  // Track which meals are open before re-render
+  const openMeals = {};
+  document.querySelectorAll('.meal-body').forEach(el => {
+    if (el.classList.contains('open')) openMeals[el.id] = true;
+  });
+
   let html = `<div style="margin-bottom:10px;display:flex;align-items:center;gap:8px;">
     <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--text)">${DAYS[selectedDietDay]}</div>
     <div class="badge ${isVeg?'lime':isRest?'orange':'orange'}">${isVeg?'VEGETARIAN':isRest?'REST DAY':'NON-VEG'}</div>
@@ -765,21 +772,35 @@ function renderDietDay() {
       <div style="font-size:13px;color:var(--text2);line-height:1.6;">Sunday is full rest. Sleep 8+ hours. Eat maintenance (2,800 kcal). Hydrate well. Stretch or walk 20 min max. Let muscles repair.</div>
     </div>`;
     container.innerHTML = html;
-    updateRing(0, 0, 0, 0);
+    updateRing(0, 0, 0, 0, 0, 0, plan);
     return;
   }
 
   let totalP = 0, totalC = 0, totalChecked = 0, totalItems = 0;
+  let totalFat = 0, totalCarbs = 0;
   plan.forEach((meal, mi) => {
-    meal.items.forEach((_, ii) => {
+    meal.items.forEach((item, ii) => {
       totalItems++;
-      if (checkedFoods[dayKey][`${mi}-${ii}`]) { totalChecked++; totalP += meal.items[ii].p; totalC += meal.items[ii].c; }
+      if (checkedFoods[dayKey][`${mi}-${ii}`]) {
+        totalChecked++;
+        totalP += item.p;
+        totalC += item.c;
+        totalFat += item.fat || 0;
+        totalCarbs += item.carbs || 0;
+      }
     });
   });
 
   plan.forEach((meal, mi) => {
     const mChecked = meal.items.filter((_, ii) => checkedFoods[dayKey][`${mi}-${ii}`]).length;
     const isDone = mChecked === meal.items.length;
+    const mealBodyId = `mb-${dayKey}-m${mi}`;
+    const wasOpen = openMeals[mealBodyId] || false;
+    const mealP = meal.items.reduce((s,i)=>s+i.p,0);
+    const mealC = meal.items.reduce((s,i)=>s+i.c,0);
+    const checkedP = meal.items.reduce((s,i,ii)=>s+(checkedFoods[dayKey][`${mi}-${ii}`]?i.p:0),0);
+    const checkedC = meal.items.reduce((s,i,ii)=>s+(checkedFoods[dayKey][`${mi}-${ii}`]?i.c:0),0);
+
     html += `<div class="meal-block">
       <div class="meal-head" onclick="toggleMeal('${dayKey}','m${mi}')">
         <div class="meal-head-left">
@@ -790,17 +811,27 @@ function renderDietDay() {
           </div>
         </div>
         <div class="meal-badges">
-          <div class="badge blue">${meal.items.reduce((s,i)=>s+i.p,0)}g P</div>
-          <div class="badge orange">${meal.items.reduce((s,i)=>s+i.c,0)} kcal</div>
+          <div class="badge blue">${checkedP}/${mealP}g P</div>
+          <div class="badge orange">${checkedC}/${mealC} kcal</div>
         </div>
-        <div class="meal-chevron" id="chev-${dayKey}-m${mi}">▶</div>
+        <div class="meal-chevron${wasOpen?' open':''}" id="chev-${dayKey}-m${mi}">▶</div>
       </div>
-      <div class="meal-body" id="mb-${dayKey}-m${mi}">`;
+      <div class="meal-body${wasOpen?' open':''}" id="${mealBodyId}">
+        <div style="padding:8px 0 6px;display:flex;gap:6px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:120px;">
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:3px;"><span>PROTEIN</span><span style="color:var(--blue)">${checkedP}g / ${mealP}g</span></div>
+            <div class="prog-bar"><div class="prog-fill blue" style="width:${mealP?Math.min(100,Math.round(checkedP/mealP*100)):0}%"></div></div>
+          </div>
+          <div style="flex:1;min-width:120px;">
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:3px;"><span>CALORIES</span><span style="color:var(--orange)">${checkedC} / ${mealC}</span></div>
+            <div class="prog-bar"><div class="prog-fill orange" style="width:${mealC?Math.min(100,Math.round(checkedC/mealC*100)):0}%"></div></div>
+          </div>
+        </div>`;
 
     meal.items.forEach((item, ii) => {
       const ck = checkedFoods[dayKey][`${mi}-${ii}`] || false;
       html += `<div class="food-row">
-        <div class="food-check${ck?' done':''}" onclick="toggleFood('${dayKey}',${mi},${ii})"></div>
+        <div class="food-check${ck?' done':''}" onclick="toggleFood(event,'${dayKey}',${mi},${ii})"></div>
         <div class="food-name${ck?' done':''}">${item.n}</div>
         <div class="food-qty">${item.q}</div>
         <div class="food-p">${item.p}g</div>
@@ -815,39 +846,70 @@ function renderDietDay() {
   });
 
   container.innerHTML = html;
-  updateRing(totalChecked, totalItems, totalP, totalC);
+  updateRing(totalChecked, totalItems, totalP, totalC, totalFat, totalCarbs, plan);
 }
 
 function toggleMeal(dayKey, mId) {
   const body = document.getElementById(`mb-${dayKey}-${mId}`);
   const chev = document.getElementById(`chev-${dayKey}-${mId}`);
+  if (!body) return;
   body.classList.toggle('open');
   chev.classList.toggle('open');
 }
 
-function toggleFood(dayKey, mi, ii) {
+function toggleFood(event, dayKey, mi, ii) {
+  event.stopPropagation();
   if (!checkedFoods[dayKey]) checkedFoods[dayKey] = {};
   checkedFoods[dayKey][`${mi}-${ii}`] = !checkedFoods[dayKey][`${mi}-${ii}`];
   saveChecked();
   renderDietDay();
 }
 
-function updateRing(checked, total, p, c) {
-  const pct = total === 0 ? 0 : Math.round((checked / total) * 100);
+function updateRing(checked, total, p, c, fat, carbs, plan) {
+  const calTarget = 3100, proteinTarget = 165, carbTarget = 380, fatTarget = 80;
+  const calPct   = Math.min(100, Math.round((c / calTarget) * 100));
+  const protPct  = Math.min(100, Math.round((p / proteinTarget) * 100));
+  const carbPct  = Math.min(100, Math.round((carbs / carbTarget) * 100));
+  const fatPct   = Math.min(100, Math.round((fat / fatTarget) * 100));
+  const itemPct  = total === 0 ? 0 : Math.round((checked / total) * 100);
+
+  // Ring shows calorie progress
   const arc = 175.9;
-  document.getElementById('ring-arc').style.strokeDashoffset = arc - (arc * pct / 100);
-  document.getElementById('ring-pct').textContent = pct + '%';
-  document.getElementById('ring-sub').textContent = `${checked} of ${total} items checked`;
+  document.getElementById('ring-arc').style.strokeDashoffset = arc - (arc * calPct / 100);
+  document.getElementById('ring-pct').textContent = calPct + '%';
+  document.getElementById('ring-sub').textContent = `${c} / ${calTarget} kcal consumed`;
   document.getElementById('ring-protein').textContent = p + 'g';
   document.getElementById('ring-kcal').textContent = c;
-  document.getElementById('cal-bar').style.width = Math.min(pct, 100) + '%';
+  document.getElementById('cal-bar').style.width = calPct + '%';
 
-  // Count complete meals
-  const isVeg = DIET_TYPE[selectedDietDay]==='veg';
-  const plan = isVeg ? MEAL_PLANS.veg : MEAL_PLANS.nonveg;
+  // Update macro progress bars
+  const mb = document.getElementById('macro-bars');
+  if (mb) {
+    mb.innerHTML = `
+      <div class="prog-wrap">
+        <div class="prog-label-row"><span>🔥 Calories</span><span style="color:var(--orange)">${c} / ${calTarget} kcal</span></div>
+        <div class="prog-bar" style="height:8px;"><div class="prog-fill orange" style="width:${calPct}%"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label-row"><span>💪 Protein</span><span style="color:var(--blue)">${p} / ${proteinTarget}g</span></div>
+        <div class="prog-bar" style="height:8px;"><div class="prog-fill blue" style="width:${protPct}%"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label-row"><span>🍚 Carbs</span><span style="color:var(--lime)">${carbs} / ${carbTarget}g</span></div>
+        <div class="prog-bar" style="height:8px;"><div class="prog-fill lime" style="width:${carbPct}%"></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label-row"><span>🥑 Fat</span><span style="color:var(--text2)">${fat} / ${fatTarget}g</span></div>
+        <div class="prog-bar" style="height:8px;"><div class="prog-fill" style="width:${fatPct}%;background:var(--text2);border-radius:99px;height:100%;"></div></div>
+      </div>`;
+  }
+
+  // Meals done count
   const dayKey = 'd' + selectedDietDay;
+  const isVeg = DIET_TYPE[selectedDietDay]==='veg';
+  const planRef = plan || (isVeg ? MEAL_PLANS.veg : MEAL_PLANS.nonveg);
   let doneMeals = 0;
-  plan.forEach((meal, mi) => { if (meal.items.every((_,ii)=>checkedFoods[dayKey]?.[`${mi}-${ii}`])) doneMeals++; });
+  planRef.forEach((meal, mi) => { if (meal.items.every((_,ii)=>checkedFoods[dayKey]?.[`${mi}-${ii}`])) doneMeals++; });
   document.getElementById('td-meals-done').textContent = doneMeals;
   document.getElementById('td-eggs').textContent = DIET_TYPE[selectedDietDay]==='veg' ? 0 : 6;
 }
